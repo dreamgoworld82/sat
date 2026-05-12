@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SAT Mock Exam</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="app-header">
+  <div class="brand" data-route="home">
+    <span class="brand-mark">SAT</span>
+    <span class="brand-name">Mock Exam</span>
+  </div>
+  <nav class="app-nav">
+    <button class="nav-btn" data-route="home">Home</button>
+    <button class="nav-btn" data-route="mistakes">Mistakes <span id="nav-mistake-count" class="badge">0</span></button>
+    <button class="nav-btn" data-route="history">History</button>
+  </nav>
+</header>
+
+<main id="app-root"></main>
+
+<!-- =================== VIEW: HOME =================== -->
+<template id="view-home">
+  <section class="view view-home">
+    <h1>Digital SAT Mock Exam</h1>
+    <p class="lead">Practice Math, Writing, and Reading. Track mistakes. Drill weak spots. All offline in your browser.</p>
+
+    <div class="card-grid">
+      <article class="card primary" data-action="start-full">
+        <h2>Full Mock Exam</h2>
+        <p>Reading & Writing module + Math module, scored 400–1600 in Digital SAT style.</p>
+        <button class="btn btn-primary">Start full exam</button>
+      </article>
+
+      <article class="card" data-action="start-section">
+        <h2>Single Section Practice</h2>
+        <p>Practice only Math, Writing, or Reading. Configure how many questions you want.</p>
+        <button class="btn">Choose a section</button>
+      </article>
+
+      <article class="card" data-action="start-mistakes">
+        <h2>Mistake Drill</h2>
+        <p>Generate 5, 10, or 20 questions from your mistake bank. Mastery resets after 3 correct attempts.</p>
+        <button class="btn">Open mistake drill</button>
+      </article>
+    </div>
+
+    <div class="stats" id="home-stats"></div>
+  </section>
+</template>
+
+<!-- =================== VIEW: SECTION CHOOSER =================== -->
+<template id="view-section-chooser">
+  <section class="view">
+    <button class="back-link" data-route="home">&larr; Back</button>
+    <h1>Choose a section</h1>
+    <div class="card-grid">
+      <article class="card" data-section="math">
+        <h2>Math</h2>
+        <p>Algebra · Advanced Math · Problem Solving · Geometry</p>
+        <p class="muted" data-count="math"></p>
+        <button class="btn btn-primary">Configure</button>
+      </article>
+      <article class="card" data-section="writing">
+        <h2>Writing</h2>
+        <p>Boundaries · Form & Structure · Rhetorical Synthesis · Transitions</p>
+        <p class="muted" data-count="writing"></p>
+        <button class="btn btn-primary">Configure</button>
+      </article>
+      <article class="card" data-section="reading">
+        <h2>Reading</h2>
+        <p>Literary · Historical · Science · Social Science</p>
+        <p class="muted" data-count="reading"></p>
+        <button class="btn btn-primary">Configure</button>
+      </article>
+    </div>
+  </section>
+</template>
+
+<!-- =================== VIEW: EXAM CONFIG =================== -->
+<template id="view-exam-config">
+  <section class="view">
+    <button class="back-link" data-back>&larr; Back</button>
+    <h1 data-config-title>Configure exam</h1>
+
+    <form id="exam-config-form" class="form-stack">
+      <fieldset>
+        <legend>Number of questions</legend>
+        <div class="chip-group" data-name="count">
+          <label class="chip"><input type="radio" name="count" value="5"><span>5</span></label>
+          <label class="chip"><input type="radio" name="count" value="10" checked><span>10</span></label>
+          <label class="chip"><input type="radio" name="count" value="20"><span>20</span></label>
+          <label class="chip"><input type="radio" name="count" value="all"><span>All</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset data-fieldset="timer">
+        <legend>Timer</legend>
+        <label class="switch">
+          <input type="checkbox" name="timer" checked>
+          <span>Enable timer (recommended)</span>
+        </label>
+        <p class="muted small">Math: 1 min 35 s/question. Reading & Writing: 1 min 11 s/question.</p>
+      </fieldset>
+
+      <fieldset data-fieldset="shuffle">
+        <legend>Shuffle</legend>
+        <label class="switch"><input type="checkbox" name="shuffle" checked><span>Shuffle question order</span></label>
+        <label class="switch"><input type="checkbox" name="shuffleChoices"><span>Shuffle answer choices</span></label>
+      </fieldset>
+
+      <div class="action-row">
+        <button type="submit" class="btn btn-primary btn-lg">Start</button>
+      </div>
+    </form>
+  </section>
+</template>
+
+<!-- =================== VIEW: PRACTICE CONFIG (mistakes) =================== -->
+<template id="view-practice-config">
+  <section class="view">
+    <button class="back-link" data-route="home">&larr; Back</button>
+    <h1>Mistake Drill</h1>
+    <p class="muted" id="practice-pool-info"></p>
+
+    <form id="practice-config-form" class="form-stack">
+      <fieldset>
+        <legend>Number of questions</legend>
+        <div class="chip-group">
+          <label class="chip"><input type="radio" name="count" value="5" checked><span>5</span></label>
+          <label class="chip"><input type="radio" name="count" value="10"><span>10</span></label>
+          <label class="chip"><input type="radio" name="count" value="20"><span>20</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Section</legend>
+        <div class="chip-group">
+          <label class="chip"><input type="radio" name="section" value="all" checked><span>All</span></label>
+          <label class="chip"><input type="radio" name="section" value="math"><span>Math</span></label>
+          <label class="chip"><input type="radio" name="section" value="writing"><span>Writing</span></label>
+          <label class="chip"><input type="radio" name="section" value="reading"><span>Reading</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Selection order</legend>
+        <div class="chip-group">
+          <label class="chip"><input type="radio" name="order" value="most-wrong" checked><span>Most-wrong first</span></label>
+          <label class="chip"><input type="radio" name="order" value="random"><span>Random</span></label>
+          <label class="chip"><input type="radio" name="order" value="recent"><span>Recently missed</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Options</legend>
+        <label class="switch"><input type="checkbox" name="includeMastered"><span>Include questions marked as mastered</span></label>
+      </fieldset>
+
+      <div class="action-row">
+        <button type="submit" class="btn btn-primary btn-lg">Start drill</button>
+      </div>
+    </form>
+  </section>
+</template>
+
+<!-- =================== VIEW: EXAM RUNNER =================== -->
+<template id="view-exam">
+  <section class="view view-exam">
+    <header class="exam-header">
+      <div class="exam-meta">
+        <span class="exam-title" data-exam-title>Section</span>
+        <span class="exam-progress" data-progress>0 / 0</span>
+      </div>
+      <div class="exam-controls">
+        <div class="timer" data-timer hidden>00:00</div>
+        <button class="btn btn-ghost" data-action="exit-exam">Exit</button>
+      </div>
+    </header>
+
+    <nav class="qnav" data-qnav></nav>
+
+    <article class="qcard" data-qcard></article>
+
+    <footer class="exam-footer">
+      <button class="btn" data-action="prev">&larr; Previous</button>
+      <button class="btn" data-action="flag">⚑ Flag</button>
+      <button class="btn btn-primary" data-action="next">Next &rarr;</button>
+      <button class="btn btn-warn" data-action="submit">Submit</button>
+    </footer>
+  </section>
+</template>
+
+<!-- =================== VIEW: RESULTS =================== -->
+<template id="view-results">
+  <section class="view view-results">
+    <h1>Results</h1>
+
+    <div class="score-board" data-score-board></div>
+
+    <h2>Question review</h2>
+    <div class="review-list" data-review-list></div>
+
+    <div class="action-row">
+      <button class="btn" data-route="home">Back to Home</button>
+      <button class="btn btn-primary" data-action="drill-mistakes">Drill these mistakes</button>
+    </div>
+  </section>
+</template>
+
+<!-- =================== VIEW: MISTAKE BANK =================== -->
+<template id="view-mistakes">
+  <section class="view view-mistakes">
+    <h1>Mistake Bank</h1>
+
+    <div class="filters">
+      <div class="chip-group">
+        <label class="chip"><input type="radio" name="m-section" value="all" checked><span>All</span></label>
+        <label class="chip"><input type="radio" name="m-section" value="math"><span>Math</span></label>
+        <label class="chip"><input type="radio" name="m-section" value="writing"><span>Writing</span></label>
+        <label class="chip"><input type="radio" name="m-section" value="reading"><span>Reading</span></label>
+      </div>
+      <div class="chip-group">
+        <label class="chip"><input type="checkbox" name="m-mastered"><span>Hide mastered</span></label>
+      </div>
+      <div class="action-row inline">
+        <button class="btn btn-primary" data-action="drill-filtered">Drill filtered</button>
+        <button class="btn btn-warn" data-action="clear-mistakes">Clear all</button>
+      </div>
+    </div>
+
+    <div class="mistake-list" data-mistake-list></div>
+  </section>
+</template>
+
+<!-- =================== VIEW: HISTORY =================== -->
+<template id="view-history">
+  <section class="view">
+    <h1>Exam History</h1>
+    <div class="history-list" data-history-list></div>
+    <div class="action-row">
+      <button class="btn btn-warn" data-action="clear-history">Clear history</button>
+    </div>
+  </section>
+</template>
+
+<!-- Scripts: order matters. data.js first, then utilities, then app -->
+<script src="js/data.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/scoring.js"></script>
+<script src="js/mistakes.js"></script>
+<script src="js/exam.js"></script>
+<script src="js/practice.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
