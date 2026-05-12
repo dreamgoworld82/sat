@@ -189,7 +189,7 @@ const SATExam = (function () {
 
   function submit() {
     const unanswer = state.answers.filter(a => a === null).length;
-    const ok = unanswer === 0 ? true : confirm('You have ' + unanswer + ' unanswered question(s). Submit anyway?');
+    const ok = unanswer === 0 ? true : confirm('还有 ' + unanswer + ' 题未作答，确认交卷吗？');
     if (!ok) return false;
     _forceSubmit();
     return true;
@@ -197,7 +197,7 @@ const SATExam = (function () {
 
   function exit() {
     if (!state) return true;
-    if (confirm('Exit this exam? Your progress will not be saved.')) {
+    if (confirm('确定退出考试？未保存的进度将丢失。')) {
       stopTimer();
       state = null;
       onDone = null;
@@ -251,8 +251,8 @@ const SATExam = (function () {
       const div = document.createElement('div');
       div.className = 'qgridin';
       div.innerHTML = `
-        <input type="text" inputmode="decimal" placeholder="Your answer" value="${answered || ''}">
-        <span class="muted small">Enter a positive number or fraction (e.g., 3/4)</span>
+        <input type="text" inputmode="decimal" placeholder="你的答案" value="${answered || ''}">
+        <span class="muted small">输入正数或分数（如 3/4）</span>
       `;
       div.querySelector('input').addEventListener('input', (e) => {
         setAnswer(e.target.value.trim());
@@ -303,7 +303,7 @@ const SATExam = (function () {
     const flagBtn = document.querySelector('[data-action="flag"]');
     if (flagBtn) {
       flagBtn.classList.toggle('flagged', state.flags.has(state.currentIndex));
-      flagBtn.textContent = state.flags.has(state.currentIndex) ? '⚑ Flagged' : '⚑ Flag';
+      flagBtn.textContent = state.flags.has(state.currentIndex) ? '⚑ 已标记' : '⚑ 标记';
     }
   }
 

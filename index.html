@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SAT Mock Exam</title>
+<title>SAT 模拟考试</title>
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -11,12 +11,12 @@
 <header class="app-header">
   <div class="brand" data-route="home">
     <span class="brand-mark">SAT</span>
-    <span class="brand-name">Mock Exam</span>
+    <span class="brand-name">模拟考试</span>
   </div>
   <nav class="app-nav">
-    <button class="nav-btn" data-route="home">Home</button>
-    <button class="nav-btn" data-route="mistakes">Mistakes <span id="nav-mistake-count" class="badge">0</span></button>
-    <button class="nav-btn" data-route="history">History</button>
+    <button class="nav-btn" data-route="home">首页</button>
+    <button class="nav-btn" data-route="mistakes">错题库 <span id="nav-mistake-count" class="badge">0</span></button>
+    <button class="nav-btn" data-route="history">历史记录</button>
   </nav>
 </header>
 
@@ -25,26 +25,26 @@
 <!-- =================== VIEW: HOME =================== -->
 <template id="view-home">
   <section class="view view-home">
-    <h1>Digital SAT Mock Exam</h1>
-    <p class="lead">Practice Math, Writing, and Reading. Track mistakes. Drill weak spots. All offline in your browser.</p>
+    <h1>SAT 模拟考试</h1>
+    <p class="lead">练习数学、语法和阅读。自动记录错题、针对性训练。纯浏览器运行，无需服务器。</p>
 
     <div class="card-grid">
       <article class="card primary" data-action="start-full">
-        <h2>Full Mock Exam</h2>
-        <p>Reading & Writing module + Math module, scored 400–1600 in Digital SAT style.</p>
-        <button class="btn btn-primary">Start full exam</button>
+        <h2>全真模拟</h2>
+        <p>阅读语法 + 数学，按 Digital SAT 规则计分（400–1600）。</p>
+        <button class="btn btn-primary">开始全真模拟</button>
       </article>
 
       <article class="card" data-action="start-section">
-        <h2>Single Section Practice</h2>
-        <p>Practice only Math, Writing, or Reading. Configure how many questions you want.</p>
-        <button class="btn">Choose a section</button>
+        <h2>单部分练习</h2>
+        <p>单独练习数学、语法或阅读。可自由选择题目数量。</p>
+        <button class="btn">选择部分</button>
       </article>
 
       <article class="card" data-action="start-mistakes">
-        <h2>Mistake Drill</h2>
-        <p>Generate 5, 10, or 20 questions from your mistake bank. Mastery resets after 3 correct attempts.</p>
-        <button class="btn">Open mistake drill</button>
+        <h2>错题练习</h2>
+        <p>从错题库生成 5、10 或 20 题进行针对性训练。连续答对 3 次标记为已掌握。</p>
+        <button class="btn">打开错题练习</button>
       </article>
     </div>
 
@@ -55,26 +55,26 @@
 <!-- =================== VIEW: SECTION CHOOSER =================== -->
 <template id="view-section-chooser">
   <section class="view">
-    <button class="back-link" data-route="home">&larr; Back</button>
-    <h1>Choose a section</h1>
+    <button class="back-link" data-route="home">&larr; 返回</button>
+    <h1>选择部分</h1>
     <div class="card-grid">
       <article class="card" data-section="math">
-        <h2>Math</h2>
-        <p>Algebra · Advanced Math · Problem Solving · Geometry</p>
+        <h2>数学</h2>
+        <p>代数 · 高阶数学 · 问题解决 · 几何</p>
         <p class="muted" data-count="math"></p>
-        <button class="btn btn-primary">Configure</button>
+        <button class="btn btn-primary">配置</button>
       </article>
       <article class="card" data-section="writing">
-        <h2>Writing</h2>
-        <p>Boundaries · Form & Structure · Rhetorical Synthesis · Transitions</p>
+        <h2>语法</h2>
+        <p>标点 · 形式与结构 · 修辞综合 · 过渡</p>
         <p class="muted" data-count="writing"></p>
-        <button class="btn btn-primary">Configure</button>
+        <button class="btn btn-primary">配置</button>
       </article>
       <article class="card" data-section="reading">
-        <h2>Reading</h2>
-        <p>Literary · Historical · Science · Social Science</p>
+        <h2>阅读</h2>
+        <p>文学 · 历史 · 科学 · 社科</p>
         <p class="muted" data-count="reading"></p>
-        <button class="btn btn-primary">Configure</button>
+        <button class="btn btn-primary">配置</button>
       </article>
     </div>
   </section>
@@ -83,37 +83,37 @@
 <!-- =================== VIEW: EXAM CONFIG =================== -->
 <template id="view-exam-config">
   <section class="view">
-    <button class="back-link" data-back>&larr; Back</button>
-    <h1 data-config-title>Configure exam</h1>
+    <button class="back-link" data-back>&larr; 返回</button>
+    <h1 data-config-title>配置考试</h1>
 
     <form id="exam-config-form" class="form-stack">
       <fieldset>
-        <legend>Number of questions</legend>
+        <legend>题目数量</legend>
         <div class="chip-group" data-name="count">
           <label class="chip"><input type="radio" name="count" value="5"><span>5</span></label>
           <label class="chip"><input type="radio" name="count" value="10" checked><span>10</span></label>
           <label class="chip"><input type="radio" name="count" value="20"><span>20</span></label>
-          <label class="chip"><input type="radio" name="count" value="all"><span>All</span></label>
+          <label class="chip"><input type="radio" name="count" value="all"><span>全部</span></label>
         </div>
       </fieldset>
 
       <fieldset data-fieldset="timer">
-        <legend>Timer</legend>
+        <legend>计时器</legend>
         <label class="switch">
           <input type="checkbox" name="timer" checked>
-          <span>Enable timer (recommended)</span>
+          <span>启用计时器（推荐）</span>
         </label>
-        <p class="muted small">Math: 1 min 35 s/question. Reading & Writing: 1 min 11 s/question.</p>
+        <p class="muted small">数学：每题约 1 分 35 秒。阅读语法：每题约 1 分 11 秒。</p>
       </fieldset>
 
       <fieldset data-fieldset="shuffle">
-        <legend>Shuffle</legend>
-        <label class="switch"><input type="checkbox" name="shuffle" checked><span>Shuffle question order</span></label>
-        <label class="switch"><input type="checkbox" name="shuffleChoices"><span>Shuffle answer choices</span></label>
+        <legend>随机顺序</legend>
+        <label class="switch"><input type="checkbox" name="shuffle" checked><span>打乱题目顺序</span></label>
+        <label class="switch"><input type="checkbox" name="shuffleChoices"><span>打乱选项顺序</span></label>
       </fieldset>
 
       <div class="action-row">
-        <button type="submit" class="btn btn-primary btn-lg">Start</button>
+        <button type="submit" class="btn btn-primary btn-lg">开始</button>
       </div>
     </form>
   </section>
@@ -122,13 +122,13 @@
 <!-- =================== VIEW: PRACTICE CONFIG (mistakes) =================== -->
 <template id="view-practice-config">
   <section class="view">
-    <button class="back-link" data-route="home">&larr; Back</button>
-    <h1>Mistake Drill</h1>
+    <button class="back-link" data-route="home">&larr; 返回</button>
+    <h1>错题练习</h1>
     <p class="muted" id="practice-pool-info"></p>
 
     <form id="practice-config-form" class="form-stack">
       <fieldset>
-        <legend>Number of questions</legend>
+        <legend>题目数量</legend>
         <div class="chip-group">
           <label class="chip"><input type="radio" name="count" value="5" checked><span>5</span></label>
           <label class="chip"><input type="radio" name="count" value="10"><span>10</span></label>
@@ -137,31 +137,31 @@
       </fieldset>
 
       <fieldset>
-        <legend>Section</legend>
+        <legend>部分</legend>
         <div class="chip-group">
-          <label class="chip"><input type="radio" name="section" value="all" checked><span>All</span></label>
-          <label class="chip"><input type="radio" name="section" value="math"><span>Math</span></label>
-          <label class="chip"><input type="radio" name="section" value="writing"><span>Writing</span></label>
-          <label class="chip"><input type="radio" name="section" value="reading"><span>Reading</span></label>
+          <label class="chip"><input type="radio" name="section" value="all" checked><span>全部</span></label>
+          <label class="chip"><input type="radio" name="section" value="math"><span>数学</span></label>
+          <label class="chip"><input type="radio" name="section" value="writing"><span>语法</span></label>
+          <label class="chip"><input type="radio" name="section" value="reading"><span>阅读</span></label>
         </div>
       </fieldset>
 
       <fieldset>
-        <legend>Selection order</legend>
+        <legend>选题顺序</legend>
         <div class="chip-group">
-          <label class="chip"><input type="radio" name="order" value="most-wrong" checked><span>Most-wrong first</span></label>
-          <label class="chip"><input type="radio" name="order" value="random"><span>Random</span></label>
-          <label class="chip"><input type="radio" name="order" value="recent"><span>Recently missed</span></label>
+          <label class="chip"><input type="radio" name="order" value="most-wrong" checked><span>错误最多优先</span></label>
+          <label class="chip"><input type="radio" name="order" value="random"><span>随机</span></label>
+          <label class="chip"><input type="radio" name="order" value="recent"><span>最近答错</span></label>
         </div>
       </fieldset>
 
       <fieldset>
-        <legend>Options</legend>
-        <label class="switch"><input type="checkbox" name="includeMastered"><span>Include questions marked as mastered</span></label>
+        <legend>选项</legend>
+        <label class="switch"><input type="checkbox" name="includeMastered"><span>包含已掌握的题目</span></label>
       </fieldset>
 
       <div class="action-row">
-        <button type="submit" class="btn btn-primary btn-lg">Start drill</button>
+        <button type="submit" class="btn btn-primary btn-lg">开始练习</button>
       </div>
     </form>
   </section>
@@ -172,12 +172,12 @@
   <section class="view view-exam">
     <header class="exam-header">
       <div class="exam-meta">
-        <span class="exam-title" data-exam-title>Section</span>
+        <span class="exam-title" data-exam-title>部分</span>
         <span class="exam-progress" data-progress>0 / 0</span>
       </div>
       <div class="exam-controls">
         <div class="timer" data-timer hidden>00:00</div>
-        <button class="btn btn-ghost" data-action="exit-exam">Exit</button>
+        <button class="btn btn-ghost" data-action="exit-exam">退出</button>
       </div>
     </header>
 
@@ -186,10 +186,10 @@
     <article class="qcard" data-qcard></article>
 
     <footer class="exam-footer">
-      <button class="btn" data-action="prev">&larr; Previous</button>
-      <button class="btn" data-action="flag">⚑ Flag</button>
-      <button class="btn btn-primary" data-action="next">Next &rarr;</button>
-      <button class="btn btn-warn" data-action="submit">Submit</button>
+      <button class="btn" data-action="prev">&larr; 上一题</button>
+      <button class="btn" data-action="flag">⚑ 标记</button>
+      <button class="btn btn-primary" data-action="next">下一题 &rarr;</button>
+      <button class="btn btn-warn" data-action="submit">交卷</button>
     </footer>
   </section>
 </template>
@@ -197,38 +197,58 @@
 <!-- =================== VIEW: RESULTS =================== -->
 <template id="view-results">
   <section class="view view-results">
-    <h1>Results</h1>
+    <h1>成绩单</h1>
 
     <div class="score-board" data-score-board></div>
 
-    <h2>Question review</h2>
+    <h2>题目回顾</h2>
     <div class="review-list" data-review-list></div>
 
     <div class="action-row">
-      <button class="btn" data-route="home">Back to Home</button>
-      <button class="btn btn-primary" data-action="drill-mistakes">Drill these mistakes</button>
+      <button class="btn" data-route="home">返回首页</button>
+      <button class="btn btn-primary" data-action="drill-mistakes">练习这些错题</button>
     </div>
+  </section>
+</template>
+
+<!-- =================== VIEW: REASON PICKER =================== -->
+<template id="view-reason-picker">
+  <div class="reason-overlay">
+    <div class="reason-dialog">
+      <h3>标注错误原因</h3>
+      <p class="muted small">请选择题号 #<span data-reason-qnum></span> 的错误原因，方便后续针对性复习。</p>
+      <div class="reason-options" data-reason-options></div>
+      <div class="action-row">
+        <button class="btn" data-action="reason-skip">跳过</button>
+      </div>
+    </div>
+  </div>
   </section>
 </template>
 
 <!-- =================== VIEW: MISTAKE BANK =================== -->
 <template id="view-mistakes">
   <section class="view view-mistakes">
-    <h1>Mistake Bank</h1>
+    <h1>错题库</h1>
+
+    <div class="analysis-panel" data-analysis-panel></div>
 
     <div class="filters">
       <div class="chip-group">
-        <label class="chip"><input type="radio" name="m-section" value="all" checked><span>All</span></label>
-        <label class="chip"><input type="radio" name="m-section" value="math"><span>Math</span></label>
-        <label class="chip"><input type="radio" name="m-section" value="writing"><span>Writing</span></label>
-        <label class="chip"><input type="radio" name="m-section" value="reading"><span>Reading</span></label>
+        <label class="chip"><input type="radio" name="m-section" value="all" checked><span>全部</span></label>
+        <label class="chip"><input type="radio" name="m-section" value="math"><span>数学</span></label>
+        <label class="chip"><input type="radio" name="m-section" value="writing"><span>语法</span></label>
+        <label class="chip"><input type="radio" name="m-section" value="reading"><span>阅读</span></label>
+      </div>
+      <div class="chip-group" data-reason-filter>
+        <label class="chip"><input type="radio" name="m-reason" value="all" checked><span>全部原因</span></label>
       </div>
       <div class="chip-group">
-        <label class="chip"><input type="checkbox" name="m-mastered"><span>Hide mastered</span></label>
+        <label class="chip"><input type="checkbox" name="m-mastered"><span>隐藏已掌握</span></label>
       </div>
       <div class="action-row inline">
-        <button class="btn btn-primary" data-action="drill-filtered">Drill filtered</button>
-        <button class="btn btn-warn" data-action="clear-mistakes">Clear all</button>
+        <button class="btn btn-primary" data-action="drill-filtered">练习筛选结果</button>
+        <button class="btn btn-warn" data-action="clear-mistakes">清空全部</button>
       </div>
     </div>
 
@@ -239,10 +259,10 @@
 <!-- =================== VIEW: HISTORY =================== -->
 <template id="view-history">
   <section class="view">
-    <h1>Exam History</h1>
+    <h1>考试历史</h1>
     <div class="history-list" data-history-list></div>
     <div class="action-row">
-      <button class="btn btn-warn" data-action="clear-history">Clear history</button>
+      <button class="btn btn-warn" data-action="clear-history">清空历史</button>
     </div>
   </section>
 </template>

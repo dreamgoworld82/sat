@@ -47,18 +47,18 @@
       const mc = SATMistakes.totalMistakeCount();
       stats.innerHTML = '';
       const addStat = (l, v) => { stats.innerHTML += `<div class="stat"><div class="stat-label">${l}</div><div class="stat-value">${v}</div></div>`; };
-      addStat('Total exams', hist.length);
-      addStat('Mistakes bank', mc);
-      if (hist[0]) addStat('Last total score', hist[0].total || '—');
+      addStat('考试次数', hist.length);
+      addStat('错题数量', mc);
+      if (hist[0]) addStat('上次总分', hist[0].total || '—');
     });
   }
 
   // ===== section chooser =====
   function renderSectionChooser() {
     show('view-section-chooser', () => {
-      el('[data-count="math"]').textContent = questionsBySection('math').length + ' questions';
-      el('[data-count="writing"]').textContent = questionsBySection('writing').length + ' questions';
-      el('[data-count="reading"]').textContent = questionsBySection('reading').length + ' questions';
+      el('[data-count="math"]').textContent = questionsBySection('math').length + ' 题';
+      el('[data-count="writing"]').textContent = questionsBySection('writing').length + ' 题';
+      el('[data-count="reading"]').textContent = questionsBySection('reading').length + ' 题';
       on('click', '[data-section]', function () {
         const s = this.dataset.section;
         route('exam-config', { section: s });
@@ -71,11 +71,11 @@
     show('view-exam-config', () => {
       const titleEl = el('[data-config-title]');
       const poolSize = section ? questionsBySection(section).length : ALL_QUESTIONS.length;
-      titleEl.textContent = section ? 'Configure ' + capitalize(section) + ' Practice' : 'Configure Full Mock Exam';
+      titleEl.textContent = section ? '配置' + sectionName(section) + '练习' : '配置全真模拟';
 
       // adjust "all" chip text
       const allChip = el('[data-name="count"] [value="all"]');
-      if (allChip) allChip.parentElement.querySelector('span').textContent = 'All (' + poolSize + ')';
+      if (allChip) allChip.parentElement.querySelector('span').textContent = '全部 (' + poolSize + ')';
 
       const form = el('#exam-config-form');
       form.addEventListener('submit', (e) => {
@@ -113,7 +113,7 @@
 
         route('exam', {
           questions,
-          title: section ? capitalize(section) + ' Practice' : 'Full Mock Exam',
+          title: section ? sectionName(section) + '练习' : '全真模拟',
           timerOn,
           timeLimitMs,
           mode: section ? 'section' : 'full',
@@ -127,7 +127,7 @@
     show('view-practice-config', () => {
       const pool = SATMistakes.selectForPractice(999, { section: 'all', includeMastered: true });
       const unmastered = pool.filter(s => !s.entry.mastered).length;
-      el('#practice-pool-info').textContent = pool.length + ' questions in bank (' + unmastered + ' not mastered).';
+      el('#practice-pool-info').textContent = '错题库共 ' + pool.length + ' 题（' + unmastered + ' 题未掌握）';
       const form = el('#practice-config-form');
       form.addEventListener('submit', (e) => {
         e.preventDefault();
@@ -159,7 +159,7 @@
     if (!SATExam.init(params, (results) => {
       lastResult = results;
       route('results', results);
-    })) { alert('No questions loaded.'); return; }
+    })) { alert('没有加载题目。'); return; }
 
     show('view-exam', () => {
       // Bind header
@@ -192,7 +192,7 @@
       on('click', '[data-action="flag"]', (e, t) => {
         SATExam.toggleFlag();
         t.classList.toggle('flagged');
-        t.textContent = SATExam.isFlagged() ? '⚑ Flagged' : '⚑ Flag';
+        t.textContent = SATExam.isFlagged() ? '⚑ 已标记' : '⚑ 标记';
         SATExam.updateNavStyles();
       });
       on('click', '[data-action="submit"]', () => {
@@ -221,14 +221,14 @@
 
       // When it's a full exam, show total prominently
       if (s.total) {
-        html += `<div class="score-cell total"><h3>Total Score</h3><div class="score-num">${s.total}</div><div class="score-raw">Math ${s.totalMath} · R&W ${s.totalRW}</div></div>`;
+        html += `<div class="score-cell total"><h3>总分</h3><div class="score-num">${s.total}</div><div class="score-raw">数学 ${s.totalMath} · 阅读语法 ${s.totalRW}</div></div>`;
       }
       // Math cell
-      html += `<div class="score-cell"><h3>Math</h3><div class="score-num">${s.math.scaled}</div><div class="score-raw">${s.math.raw} / ${s.math.total} correct</div></div>`;
+      html += `<div class="score-cell"><h3>数学</h3><div class="score-num">${s.math.scaled}</div><div class="score-raw">${s.math.raw} / ${s.math.total} 正确</div></div>`;
       // Writing cell
-      html += `<div class="score-cell"><h3>Writing</h3><div class="score-num">${s.writing.scaled}</div><div class="score-raw">${s.writing.raw} / ${s.writing.total} correct</div></div>`;
+      html += `<div class="score-cell"><h3>语法</h3><div class="score-num">${s.writing.scaled}</div><div class="score-raw">${s.writing.raw} / ${s.writing.total} 正确</div></div>`;
       // Reading cell
-      html += `<div class="score-cell"><h3>Reading</h3><div class="score-num">${s.reading.scaled}</div><div class="score-raw">${s.reading.raw} / ${s.reading.total} correct</div></div>`;
+      html += `<div class="score-cell"><h3>阅读</h3><div class="score-num">${s.reading.scaled}</div><div class="score-raw">${s.reading.raw} / ${s.reading.total} 正确</div></div>`;
 
       sb.innerHTML = html;
 
@@ -240,13 +240,13 @@
         const correct = a !== null && String(a).trim().toUpperCase() === String(q.answer).trim().toUpperCase();
         const skipped = a === null;
         const cls = skipped ? 'skipped' : (correct ? 'correct' : 'wrong');
-        const verdict = skipped ? 'Skipped' : (correct ? 'Correct' : 'Wrong');
+        const verdict = skipped ? '未作答' : (correct ? '正确' : '错误');
 
         const item = document.createElement('div');
         item.className = 'review-item ' + cls;
         let body = '';
         body += `<div class="review-head">
-          <span><span class="tag">${capitalize(q.section)}</span> #${i + 1}</span>
+          <span><span class="tag">${sectionName(q.section)}</span> #${i + 1}</span>
           <span class="verdict ${cls}">${verdict}</span>
         </div>`;
         if (q.passage) body += `<div class="review-passage">${escapeHtml(q.passage)}</div>`;
@@ -262,10 +262,21 @@
             body += `<div class="review-answer" style="opacity:${isCorrect||isChosen?1:0.7}"><span class="label">${letter}.</span>${escapeHtml(c)}${mark}</div>`;
           });
         } else {
-          body += `<div class="review-answer"><span class="label">Your answer:</span>${escapeHtml(a || '(skipped)')}</div>`;
-          body += `<div class="review-answer"><span class="label">Correct answer:</span>${escapeHtml(q.answer)}</div>`;
+          body += `<div class="review-answer"><span class="label">你的答案：</span>${escapeHtml(a || '（未作答）')}</div>`;
+          body += `<div class="review-answer"><span class="label">正确答案：</span>${escapeHtml(q.answer)}</div>`;
         }
         body += `<div class="review-explain">${escapeHtml(q.explanation)}</div>`;
+        // Add reason tagging for wrong/skipped questions
+        if (!correct) {
+          const entry = SATMistakes.getEntry(q.id);
+          const reasons = entry?.reasons || [];
+          const lastReason = reasons.length > 0 ? reasons[reasons.length - 1].reason : null;
+          const reasonTags = lastReason ? `<span class="reason-tag">${escapeHtml(lastReason)}</span>` : '';
+          body += `<div style="margin-top:10px">
+            <button class="btn btn-reason" data-reason-for="${q.id}" data-qidx="${i}">标注原因</button>
+            ${reasonTags}
+          </div>`;
+        }
         item.innerHTML = body;
         list.appendChild(item);
       });
@@ -273,40 +284,136 @@
       on('click', '[data-action="drill-mistakes"]', () => {
         route('practice-config');
       });
+      on('click', '[data-reason-for]', (e, t) => {
+        const qid = t.dataset.reasonFor;
+        const qidx = parseInt(t.dataset.qidx, 10);
+        openReasonPicker(qid, qidx + 1, () => {
+          // Refresh just this item's reason tag
+          route('results', results);
+        });
+      });
+    });
+  }
+
+  // ===== reason picker =====
+  function openReasonPicker(qid, qnum, onDone) {
+    const overlay = document.createElement('div');
+    overlay.className = 'reason-overlay';
+    overlay.innerHTML = `
+      <div class="reason-dialog">
+        <h3>标注错误原因</h3>
+        <p class="muted small">请选择题号 #${qnum} 的错误原因，方便后续针对性复习。</p>
+        <div class="reason-options">
+          ${SATMistakes.COMMON_REASONS.map(r => `<div class="reason-option" data-reason="${escapeHtml(r)}">${escapeHtml(r)}</div>
+          `).join('')}
+        </div>
+        <div class="action-row">
+          <button class="btn" data-action="reason-skip">跳过</button>
+        </div>
+      </div>
+    `;
+    document.body.appendChild(overlay);
+    overlay.addEventListener('click', (e) => {
+      if (e.target.closest('[data-action="reason-skip"]') || e.target === overlay) {
+        overlay.remove();
+      }
+      const opt = e.target.closest('[data-reason]');
+      if (opt) {
+        SATMistakes.addReason(qid, opt.dataset.reason);
+        overlay.remove();
+        if (onDone) onDone();
+      }
     });
   }
 
   // ===== mistakes =====
   function renderMistakes() {
     show('view-mistakes', () => {
+      renderAnalysisPanel();
+      renderReasonFilters();
       refreshMistakeList();
 
       on('change', '[name="m-section"]', refreshMistakeList);
       on('change', '[name="m-mastered"]', refreshMistakeList);
+      on('change', '[name="m-reason"]', refreshMistakeList);
       on('click', '[data-action="drill-filtered"]', () => {
         const sec = document.querySelector('[name="m-section"]:checked')?.value || 'all';
+        const reason = document.querySelector('[name="m-reason"]:checked')?.value || null;
         const hideMastered = document.querySelector('[name="m-mastered"]')?.checked;
-        const pool = SATMistakes.selectForPractice(999, { section: sec, order: 'most-wrong', includeMastered: !hideMastered });
-        if (pool.length === 0) { alert('No matching mistakes.'); return; }
+        const pool = SATMistakes.selectForPractice(999, { section: sec, order: 'most-wrong', includeMastered: !hideMastered, reason: reason === 'all' ? null : reason });
+        if (pool.length === 0) { alert('没有匹配的错题。'); return; }
         route('exam', {
           questions: pool.map(s => s.q),
-          title: 'Drill: ' + (sec === 'all' ? 'All' : capitalize(sec)),
+          title: '练习：' + (sec === 'all' ? '全部' : sectionName(sec)),
           timerOn: true,
           timeLimitMs: pool.length * 83 * 1000,
           mode: 'mistake_drill',
         });
       });
       on('click', '[data-action="clear-mistakes"]', () => {
-        if (!confirm('Clear your entire mistake bank?')) return;
+        if (!confirm('确定清空全部错题库吗？')) return;
         SATMistakes.clear();
         refreshMistakeList();
         updateNavBadge();
+        renderAnalysisPanel();
+        renderReasonFilters();
       });
     });
   }
 
+  function renderAnalysisPanel() {
+    const panel = el('[data-analysis-panel]');
+    if (!panel) return;
+    const reasonStats = SATMistakes.getReasonStats();
+    const topicStats = SATMistakes.getTopicStats();
+    let html = '';
+    if (reasonStats.length > 0) {
+      const maxCount = reasonStats[0][1];
+      html += '<div class="analysis-section"><h4>错误原因分析</h4>';
+      reasonStats.forEach(([reason, count]) => {
+        const pct = Math.round((count / maxCount) * 100);
+        const fillClass = pct >= 80 ? 'danger' : (pct >= 50 ? 'warn' : '');
+        html += `<div class="reason-bar">
+          <div class="reason-bar-label">${escapeHtml(reason)}</div>
+          <div class="reason-bar-track"><div class="reason-bar-fill ${fillClass}" style="width:${pct}%"></div></div>
+          <div class="reason-bar-count">${count}</div>
+        </div>`;
+      });
+      html += '</div>';
+    }
+    if (topicStats.length > 0) {
+      const maxCount = topicStats[0][1].count;
+      html += '<div class="analysis-section"><h4>薄弱知识点</h4>';
+      topicStats.slice(0, 6).forEach(([label, info]) => {
+        const pct = Math.round((info.count / maxCount) * 100);
+        html += `<div class="reason-bar">
+          <div class="reason-bar-label">${escapeHtml(label)}</div>
+          <div class="reason-bar-track"><div class="reason-bar-fill" style="width:${pct}%"></div></div>
+          <div class="reason-bar-count">${info.count}</div>
+        </div>`;
+      });
+      html += '</div>';
+    }
+    if (!html) {
+      html = '<div class="empty" style="padding:20px">暂无错题数据，做完题后会自动生成分析。</div>';
+    }
+    panel.innerHTML = html;
+  }
+
+  function renderReasonFilters() {
+    const container = el('[data-reason-filter]');
+    if (!container) return;
+    const stats = SATMistakes.getReasonStats();
+    let html = '<label class="chip"><input type="radio" name="m-reason" value="all" checked><span>全部原因</span></label>';
+    stats.forEach(([reason]) => {
+      html += `<label class="chip"><input type="radio" name="m-reason" value="${escapeHtml(reason)}"><span>${escapeHtml(reason)}</span></label>`;
+    });
+    container.innerHTML = html;
+  }
+
   function refreshMistakeList() {
     const sec = document.querySelector('[name="m-section"]:checked')?.value || 'all';
+    const reasonFilter = document.querySelector('[name="m-reason"]:checked')?.value || 'all';
     const hideMastered = document.querySelector('[name="m-mastered"]')?.checked;
     const list = el('[data-mistake-list]');
     const m = SATMistakes.getAll();
@@ -318,19 +425,27 @@
       const q = questionById(id);
       if (!q) continue;
       if (sec !== 'all' && q.section !== sec) continue;
+      if (reasonFilter !== 'all') {
+        const hasReason = (entry.reasons || []).some(r => r.reason === reasonFilter);
+        if (!hasReason) continue;
+      }
       hasAny = true;
 
       const item = document.createElement('div');
       item.className = 'mistake-item';
-      const masteredTag = entry.mastered ? '<span class="mastered">✓ Mastered</span>' : '';
-      const snippet = (q.passage ? '[Passage] ' : '') + q.question.slice(0, 140) + (q.question.length > 140 ? '…' : '');
+      const masteredTag = entry.mastered ? '<span class="mastered">✓ 已掌握</span>' : '';
+      const reasons = entry.reasons || [];
+      const lastReason = reasons.length > 0 ? reasons[reasons.length - 1].reason : null;
+      const reasonTag = lastReason ? `<span class="reason-tag">${escapeHtml(lastReason)}</span>` : '';
+      const snippet = (q.passage ? '[文章] ' : '') + q.question.slice(0, 140) + (q.question.length > 140 ? '…' : '');
       item.innerHTML = `
         <div class="mistake-head">
           <div class="meta">
-            <span class="tag">${capitalize(q.section)}</span>
-            <span class="tag">${capitalize(q.topic)}</span>
+            <span class="tag">${sectionName(q.section)}</span>
+            <span class="tag">${topicName(q.topic)}</span>
             <span class="wrong-count">✗ ${entry.wrongCount}x</span>
             ${masteredTag}
+            ${reasonTag}
           </div>
         </div>
         <div class="mistake-stem">${escapeHtml(snippet)}</div>
@@ -339,7 +454,7 @@
     }
 
     if (!hasAny) {
-      list.innerHTML = '<div class="empty">No mistakes match the current filter.</div>';
+      list.innerHTML = '<div class="empty">没有匹配的错题。</div>';
     }
   }
 
@@ -350,7 +465,7 @@
       const hist = SATStorage.get(SATStorage.STORAGE_KEYS.history, []);
       list.innerHTML = '';
       if (hist.length === 0) {
-        list.innerHTML = '<div class="empty">No exams taken yet.</div>';
+        list.innerHTML = '<div class="empty">暂无考试记录。</div>';
         return;
       }
       hist.forEach(h => {
@@ -364,7 +479,7 @@
       });
 
       on('click', '[data-action="clear-history"]', () => {
-        if (confirm('Clear exam history?')) {
+        if (confirm('确定清空考试历史吗？')) {
           SATStorage.set(SATStorage.STORAGE_KEYS.history, []);
           renderHistory();
         }
@@ -378,6 +493,16 @@
     if (b) b.textContent = String(SATMistakes.totalMistakeCount());
   }
 
+  const SECTION_NAMES = { math: '数学', writing: '语法', reading: '阅读' };
+  const TOPIC_NAMES = {
+    'algebra': '代数', 'advanced-math': '高阶数学', 'problem-solving': '问题解决',
+    'geometry': '几何', 'boundaries': '标点', 'form-structure': '形式结构',
+    'rhetorical-synthesis': '修辞综合', 'transitions': '过渡',
+    'literary-fiction': '文学小说', 'historical-civic': '历史',
+    'science': '科学', 'social-science': '社科'
+  };
+  function sectionName(s) { return SECTION_NAMES[s] || s; }
+  function topicName(s) { return TOPIC_NAMES[s] || s; }
   function capitalize(s) {
     return String(s).replace(/^./, c => c.toUpperCase());
   }
